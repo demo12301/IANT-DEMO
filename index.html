@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartCampus — Python, PHP & Java Live Web Demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #eef2f6;
+      margin: 0;
+      padding: 24px 16px;
+      color: #1e293b;
+    }
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+    }
+    .header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 22px 24px;
+      border-bottom: 4px solid #2563eb;
+    }
+    .header h1 {
+      margin: 0 0 6px 0;
+      font-size: 20px;
+    }
+    .header p {
+      margin: 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .form-body {
+      padding: 22px 24px;
+    }
+    label {
+      display: block;
+      margin: 14px 0 6px;
+      font-weight: 600;
+      font-size: 13.5px;
+      color: #0f172a;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #f8fafc;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #2563eb;
+      background: #ffffff;
+    }
+    .engine-group {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .engine-option {
+      flex: 1;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      background: #f8fafc;
+    }
+    .engine-option input {
+      width: auto;
+      margin-bottom: 4px;
+    }
+    .engine-option.active {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .engine-name {
+      display: block;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #0f172a;
+    }
+    .engine-port {
+      display: block;
+      font-size: 11px;
+      color: #64748b;
+    }
+    .info-banner {
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: #166534;
+    }
+    .route-preview {
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: #1e293b;
+      color: #38bdf8;
+      font-family: monospace;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+    button {
+      width: 100%;
+      margin-top: 18px;
+      padding: 12px;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>SmartCampus Registration Portal</h1>
+      <p>Live 3-Language Backend Demo: Python &bull; PHP &bull; Java</p>
+    </div>
+
+    <div class="form-body">
+      <form id="demoForm" action="http://localhost:8000/register.php" method="POST">
+        <label>1. Choose Backend Server Engine</label>
+        <div class="engine-group">
+          <label class="engine-option active" id="opt-php">
+            <input type="radio" name="engine" value="php" checked onchange="updateTarget('php')">
+            <span class="engine-name">PHP</span>
+            <span class="engine-port">Port 8000</span>
+          </label>
+          <label class="engine-option" id="opt-python">
+            <input type="radio" name="engine" value="python" onchange="updateTarget('python')">
+            <span class="engine-name">Python</span>
+            <span class="engine-port">Port 5000</span>
+          </label>
+          <label class="engine-option" id="opt-java">
+            <input type="radio" name="engine" value="java" onchange="updateTarget('java')">
+            <span class="engine-name">Java</span>
+            <span class="engine-port">Port 8080</span>
+          </label>
+        </div>
+
+        <div class="route-preview" id="routeDisplay">
+          POST Target &rarr; http://localhost:8000/register.php
+        </div>
+
+        <label for="student_name">2. Student Full Name</label>
+        <input type="text" id="student_name" name="student_name" placeholder="e.g. Aarav Patel" required>
+
+        <label for="course">3. Select Course Track</label>
+        <select id="course" name="course">
+          <option value="Python Full Stack|12000">Python Full Stack (Rs. 12,000)</option>
+          <option value="PHP & MySQL Web Dev|10000">PHP &amp; MySQL Web Dev (Rs. 10,000)</option>
+          <option value="Java Enterprise & OOP|14000">Java Enterprise &amp; OOP (Rs. 14,000)</option>
+        </select>
+
+        <label for="marks">4. Last Exam Percentage (%)</label>
+        <input type="number" id="marks" name="marks" min="0" max="100" placeholder="e.g. 85" required>
+
+        <div class="info-banner">
+          <strong>Server Rule:</strong> Scoring <strong>80% or above</strong> unlocks an automatic <strong>20% Merit Scholarship</strong> calculated securely on the backend!
+        </div>
+
+        <button type="submit">Send POST Request &amp; Calculate Fee</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function updateTarget(engine) {
+      const form = document.getElementById('demoForm');
+      const display = document.getElementById('routeDisplay');
+      document.querySelectorAll('.engine-option').forEach(el => el.classList.remove('active'));
+      document.getElementById('opt-' + engine).classList.add('active');
+
+      if (engine === 'php') {
+        form.action = 'http://localhost:8000/register.php';
+      } else if (engine === 'python') {
+        form.action = 'http://localhost:5000/register';
+      } else if (engine === 'java') {
+        form.action = 'http://localhost:8080/register';
+      }
+      display.textContent = 'POST Target -> ' + form.action;
+    }
+  </script>
+</body>
+</html>
